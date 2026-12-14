@@ -9,8 +9,8 @@ Cleaning and analysing a real-world dataset of company layoffs using **MySQL**. 
 ## Dataset
 
 - **Source:** Global company layoffs dataset (provided in Alex the Analyst's SQL course)
-- **Date range:** [FILL IN – run `SELECT MIN(`date`), MAX(`date`) FROM layoffs_staging2;`]
-- **Size:** [FILL IN – rows before cleaning] → [FILL IN – rows after cleaning]
+- **Date range:** 11 March 2020 – 6 March 2023
+- **Size:** 2,361 rows raw → 2,356 after removing 5 exact duplicates → **1,995 rows** after removing 361 rows with no layoff data
 - **Columns:** `company`, `location`, `industry`, `total_laid_off`, `percentage_laid_off`, `date`, `stage`, `country`, `funds_raised_millions`
 
 ## Tools
@@ -21,9 +21,12 @@ MySQL · MySQL Workbench · Git/GitHub
 
 | File | What it does |
 |---|---|
-| [FILL IN – cleaning file name] | Data cleaning: duplicates, standardisation, NULLs, column clean-up |
-| [FILL IN – EDA file name] | Exploratory data analysis |
-| [FILL IN – practice folder] | Independent SQL practice on the cleaned data |
+| `Data Cleaning Project.sql` | Staging table + removing duplicates |
+| `Standardising the data.sql` | Trimming, fixing labels, converting dates |
+| `Cleaning Null and Blank Values.sql` | Converting blanks to NULL, filling industries via self-join |
+| `Removing unnecessary colums and rows.sql` | Deleting rows with no layoff data, dropping the helper column |
+| `Exploratory Data Analysis.sql` | EDA queries |
+| `Practice Exercises/` | Independent SQL practice on the cleaned data |
 
 ---
 
@@ -42,7 +45,7 @@ All cleaning was done on **staging tables**, so the raw data stayed untouched.
 - Converted `date` from text to a proper `DATE` type using `STR_TO_DATE()` and `ALTER TABLE`.
 
 **Handling NULL and blank values**
-- Converted blank industry values to `NULL`, then used a **self-join** to fill missing industries from other rows for the same company.
+- Converted blank industry values to `NULL`, then used a **self-join** to fill missing industries from other rows for the same company (Airbnb, Carvana and Juul). Bally's Interactive had no other row to borrow from, so it stayed NULL.
 - Left other NULLs as they were where the data didn't support a reliable value. Missing information shouldn't be made up.
 
 **Removing unusable rows**
@@ -61,12 +64,12 @@ SQL techniques used: aggregate functions (`SUM`, `MAX`, `MIN`), `GROUP BY`, CTEs
 
 ## Key findings
 
-[FILL IN – 3–5 bullet points from your own query results, for example:]
-- [Company with the most total layoffs, and how many]
-- [Industry with the most layoffs]
-- [Country with the most layoffs]
-- [Year with the most layoffs]
-- Industries with the most layoff **events** aren't always the ones with the most **people** laid off. In 2022, Finance had the most events (134), but [FILL IN] had the most people laid off.
+- **~384,000 layoffs** were recorded across 1,995 events between March 2020 and March 2023.
+- **2022 was the worst full year** (~160,700 layoffs). But 2023 had already reached **~125,700 in just over two months**, the fastest pace in the dataset.
+- **Big Tech led individual companies:** Amazon had the most in total (18,150), and Google's 12,000 in January 2023 was the largest single layoff.
+- **The United States accounted for about two-thirds** of all layoffs (~256,600), well ahead of India (~36,000) and the Netherlands (~17,200).
+- **Consumer (~45,200) and Retail (~43,600)** were the hardest-hit industries overall, and **Post-IPO** companies made up over half of all layoffs (~204,100).
+- **Most events ≠ most people.** In 2022, Finance had the most layoff *events* (134), but Retail had the most *people* laid off (~20,900). Lots of smaller finance cuts versus fewer, much larger retail ones.
 
 ## Limitations & assumptions
 
@@ -74,6 +77,8 @@ SQL techniques used: aggregate functions (`SUM`, `MAX`, `MIN`), `GROUP BY`, CTEs
 - Many rows are missing `total_laid_off` or `percentage_laid_off`, so totals are a lower bound on actual layoffs.
 - `percentage_laid_off = 1` means 100% of staff were laid off. It doesn't necessarily confirm the company shut down.
 - The dataset only includes layoffs that were publicly reported.
+- 2023 covers only January to early March, so it isn't a full year.
+- 19 companies are labelled with more than one industry across their rows (e.g. Bolt: Transportation / Finance), so industry totals depend on how each event was categorised.
 
 ## What I learned
 
