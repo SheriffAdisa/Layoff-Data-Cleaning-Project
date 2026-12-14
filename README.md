@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Global Layoffs: SQL Data Cleaning & Exploratory Analysis
 
 Cleaning and analysing a real-world dataset of company layoffs using **MySQL**. The project has two parts: turning messy raw data into an analysis-ready table, then exploring it to understand which companies, industries, countries and time periods were most affected.
@@ -87,7 +86,3 @@ SQL techniques used: aggregate functions (`SUM`, `MAX`, `MIN`), `GROUP BY`, CTEs
 - How `ROW_NUMBER()` and `PARTITION BY` can find duplicates when there's no primary key.
 - The difference between filtering rows (`WHERE`) and filtering groups (`HAVING`), and when to use `COUNT(*)` vs `COUNT(DISTINCT ...)`.
 - How window functions like `DENSE_RANK()` and rolling `SUM() OVER` answer questions that a plain `GROUP BY` can't.
-=======
-# Layoff-Data-Cleaning-Project
-Features me cleaning a messy data set in SQL in stages.
->>>>>>> parent of 2555233 (Add README)
